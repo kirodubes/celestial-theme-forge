@@ -229,6 +229,14 @@ KDE_PREVIEW_RE_ANCHOR = (
 KDE_PREVIEW_RE = (
     r'''sed -n 's/^ *\([A-Z0-9]\+\): \([^;]*\);$/\1=\2/p' "${TMP_DIR}/preview.css"''')
 
+# Kiro choice, not an upstream fix: the global themes ask for Papirus, which
+# is only an optdepend, so a Plasma without it falls back to another theme.
+# Surfn-Kiro is Kiro's default icon theme and follows the colour scheme.
+KDE_ICONS_ANCHOR = """[kdeglobals][Icons]
+Theme=${icon_theme}"""
+KDE_ICONS = """[kdeglobals][Icons]
+Theme=Surfn-Kiro"""
+
 # file -> list of (anchor, replacement)
 PATCHES = {
     "parse_sass.sh": [(
@@ -316,6 +324,7 @@ PATCHES = {
         (KDE_DEFAULTS_ANCHOR, KDE_DEFAULTS),
         (KDE_PREVIEW_ANCHOR, KDE_PREVIEW),
         (KDE_PREVIEW_RE_ANCHOR, KDE_PREVIEW_RE),
+        (KDE_ICONS_ANCHOR, KDE_ICONS),
     ],
 }
 

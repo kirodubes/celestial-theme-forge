@@ -8,6 +8,8 @@
   Build and publish now run through the new `flow-celestial-themes` flow.
 - The `erikdubois/celestial-gtk-theme` fork that the forge clones was synced from 1.7.2 to upstream 1.8.2
   (GNOME Shell 51, Cinnamon 6.8, SDDM on Plasma 6.8); the old state is tagged `kiro-1.7.2`.
+- The KDE Plasma global themes now set the Surfn-Kiro icon theme instead of Papirus (only an optdepend
+  of celestial-themes, so it was often missing).
 
 ### Technical Details
 - Steps: `prepare-celestial.py` → `generate-arc-colors.sh` → `parse_sass.sh` → `render-all.sh` →
@@ -16,11 +18,16 @@
   (e.g. `indigo`) is visible before the PKGBUILD needs it.
 - `prepare-celestial.py` never pulls a kept checkout, so the script compares HEAD with the fork's `main` and
   stops with "rerun with --fresh" instead of silently re-rendering an old version.
+- `prepare-celestial.py`: new Kiro patch `KDE_ICONS` on `src/kde/render.sh` replaces
+  `Theme=${icon_theme}` with `Theme=Surfn-Kiro` in the generated look-and-feel `defaults`. Same
+  anchor/idempotent mechanism as the other patches. Verified: KDE render of `dawn` writes Surfn-Kiro for all
+  three modes, and a second run reports nothing to patch.
 - Checked against 1.8.2 before writing: all 7 patches apply, SCSS compiles with 0 errors and 0 warnings.
   Test run of steps 1-4 on a throwaway checkout and a dummy repo.
 
 ### Files Modified
 - `regenerate.sh` (new)
+- `prepare-celestial.py`
 - `README.md`
 - `CHANGELOG.md`
 
