@@ -114,6 +114,12 @@ checkout (a full render is ~630M).
 
 ## Rerun from scratch (e.g. after a celestial upgrade)
 
+**One command:** `./regenerate.sh` (add `--fresh` to re-clone the fork's `main`) runs every step below
+and copies the GTK, Kvantum and KDE output into `~/EDU/celestial-themes`. It stops before building: review
+the diff, add any new colour to the PKGBUILD and README, commit, then run `flow-celestial-themes`.
+
+The manual steps:
+
 ```bash
 export CELESTIAL_DIR=/tmp/celestial-gtk-theme   # or wherever your checkout is
 

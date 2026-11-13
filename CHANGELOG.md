@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026.11.13
+
+### What Changed
+- New `regenerate.sh`: one command rebuilds the whole celestial-themes snapshot (GTK themes, Kvantum, KDE)
+  after an upstream celestial bump, then stops so the result can be reviewed before it is built and shipped.
+  Build and publish now run through the new `flow-celestial-themes` flow.
+- The `erikdubois/celestial-gtk-theme` fork that the forge clones was synced from 1.7.2 to upstream 1.8.2
+  (GNOME Shell 51, Cinnamon 6.8, SDDM on Plasma 6.8); the old state is tagged `kiro-1.7.2`.
+
+### Technical Details
+- Steps: `prepare-celestial.py` → `generate-arc-colors.sh` → `parse_sass.sh` → `render-all.sh` →
+  `install.sh -d <celestial-themes>` → copy `src/Kvantum/Celestial-*` (install.sh hardcodes its Kvantum path)
+  → stage the 5 KDE folders as `stage-kde.sh` does. Ends with a list of untracked paths, so a new colour
+  (e.g. `indigo`) is visible before the PKGBUILD needs it.
+- `prepare-celestial.py` never pulls a kept checkout, so the script compares HEAD with the fork's `main` and
+  stops with "rerun with --fresh" instead of silently re-rendering an old version.
+- Checked against 1.8.2 before writing: all 7 patches apply, SCSS compiles with 0 errors and 0 warnings.
+  Test run of steps 1-4 on a throwaway checkout and a dummy repo.
+
+### Files Modified
+- `regenerate.sh` (new)
+- `README.md`
+- `CHANGELOG.md`
+
 ## 2026.10.25
 
 ### What Changed
