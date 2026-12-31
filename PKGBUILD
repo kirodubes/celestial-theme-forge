@@ -1,7 +1,7 @@
 # Maintainer: Erik Dubois <erik.dubois@gmail.com>
 
 pkgname=celestial-theme-forge
-pkgver=26.10
+pkgver=26.12
 pkgrel=01
 pkgdesc="Reproducible generator that expands the Celestial GTK theme with the 54-colour named Arc palette"
 arch=('any')
