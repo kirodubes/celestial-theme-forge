@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.31
+
+### What Changed
+- The project is part of Kiro, so it moved from the erikdubois to the **kirodubes** account on GitHub:
+  https://github.com/kirodubes/celestial-theme-forge. The old address redirects.
+
+### Technical Details
+- `PKGBUILD`: `url`, and with it `source`, name the new address. The version is unchanged.
+- The app was tested from start to finish: source fetched, names looked up, one new colour built and installed
+  (dark, light and mixed; GTK, Kvantum and Plasma) in about 3 minutes.
+
+### Files Modified
+- `PKGBUILD`
+- `CHANGELOG.md`
+
 ## 2026.11.13
 
 ### What Changed
